@@ -1,0 +1,10 @@
+# Pemmob - Tugas
+*Nama:* Ariza Nola Rufiana  
+*NIM:* H1D023005  
+*Shift:* C  
+
+---
+<img src="https://raw.githubusercontent.com/Anora1105/Responsi1-Pemmob/main/assets/DemoAplikasi.gif" width="200"> 
+
+*Penjelasan Alur* 
+Alur data dimulai ketika `MainFragment` dimuat, memicu permintaan data tim, termasuk daftar pemain (**Squad**), dari API melalui **Retrofit**. Setelah diterima, Retrofit menggunakan library *parser* (seperti GSON) untuk mengubah balasan **JSON** menjadi objek Kotlin yang terstruktur, yaitu `TeamResponse`, di mana daftar pemain tersimpan dalam properti `squad` sebagai `List<Squad>`. Data ini kemudian disimpan dalam `ViewModel`. Ketika pengguna mengklik tombol **"Team Squad"**, `MainFragment` mengambil daftar pemain dari `ViewModel`, mengubahnya menjadi `Array<Squad>`, dan mengirimkannya ke `SquadFragment` menggunakan **Navigation Safe Args** (`MainFragmentDirections`). Setelah navigasi, `SquadFragment` menerima data melalui objek `navArgs()` (`SquadFragmentArgs`). Di dalam `SquadFragment`, daftar pemain yang diterima diubah kembali menjadi `List<Squad>`, dan sebuah *instance* **`SquadAdapter`** dibuat, membawa daftar pemain dan juga sebuah **`clickListener`**. `SquadAdapter` bertanggung jawab membuat tampilan setiap pemain (item) menggunakan *layout* **`list_item_squad.xml`**. Dalam fungsi `onBindViewHolder`, adapter mengisi data (nama, posisi, nomor, nasionalitas) ke `TextView` yang sesuai (`tvPlayerName`, `tvPlayerNumber`, dll.). Secara kritis, adapter menjalankan logika untuk mengecek string posisi pemain; jika posisi cocok dengan "Goalkeeper," "Defender," "Midfielder," atau "Forward," ia akan mengubah warna *CardView* (`card_player`) menjadi Kuning, Biru, Hijau, atau Merah, sesuai ketentuan wajib. Terakhir, adapter memasang *onClickListener* ke setiap *item* (menggunakan `binding.root`), sehingga item dapat berinteraksi (misalnya menampilkan *Toast*), dan `RecyclerView` menyajikan daftar pemain yang sudah terisi data dan diwarnai sepenuhnya di layar.

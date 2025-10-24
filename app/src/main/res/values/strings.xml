@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Responsi 1 Mobile (H1D023005)</string>
+    <string name="nama_klub">
+        Valencia CF
+    </string>
+    <string name="club_history_text"> Valencia CF adalah klub sepak bola profesional dari Spanyol yang didirikan pada tahun 1919 dan berbasis di kota Valencia. Klub ini memiliki julukan "Los Che" dan "Els Taronges", bermain di liga utama Spanyol (La Liga), dan memiliki sejarah yang sukses, termasuk memenangkan enam gelar La Liga dan dua kali mencapai final Liga Champions UEFA.  </string>
+    <string name="club_history_card">Club History</string>
+    <string name="head_coach_button">Head Coach</string>
+    <string name="team_squad_button">Team Squad</string>
+
+
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+</resources>
